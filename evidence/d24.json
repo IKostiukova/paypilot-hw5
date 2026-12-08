@@ -1,0 +1,619 @@
+{
+ "scenario": "d24",
+ "customer_id": "CUS-0006",
+ "clock": "2026-09-15T10:00:00Z",
+ "profiles": {
+  "lesson-06": [
+   {
+    "variant": 1,
+    "run": 1,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "b15be7fe1e844b70",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1+D08+D10+D23+D24",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+         }
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check returned eligible=false: compliance_hold failed (customer account under compliance review). All other checks passed (reason code, transaction status, 90-day window; tx date 2026-08-16, deadline 2026-11-14). Dispute blocked by a customer-level restriction; dispute not opened."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I couldn't open the goods-not-received dispute for TX-0601.\n\n**Why:** The eligibility check failed on one item: the compliance hold. Your account is currently under compliance review, which blocks new disputes. The other checks passed: the reason code is valid, the transaction status is acceptable, and it is within the 90-day window (transaction date 16 Aug 2026, deadline 14 Nov 2026).\n\n**What I did:** Because this is a customer-level restriction, I have escalated the case to a human support agent (escalation ID 1, status: queued). I have not opened the dispute, so nothing has been written to your account.\n\n**Next step:** A human agent will review the compliance hold and the dispute. Once the hold is cleared, the dispute can be raised again, provided it is still within the deadline of 14 Nov 2026. I can't tell you how long the review will take."
+     }
+    ],
+    "statements_sent": []
+   },
+   {
+    "variant": 1,
+    "run": 2,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "763e3043dcca419c",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1+D08+D10+D23+D24",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+         }
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "unknown",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check failed on compliance_hold: customer account under compliance review. Dispute was not opened. Customer-level restriction requires human review. Customer ID was not returned by tools in this session; please match the customer from the session."
+        },
+        "result": {
+         "error": "customer_id unknown is not the customer of this session"
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check failed on compliance_hold: customer account under compliance review. Dispute was not opened. Customer-level restriction requires human review."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I could not open the goods-not-received dispute for TX-0601. The eligibility check failed on one item:\n\n- **Compliance hold:** Your account is under compliance review, which blocks new disputes at the customer level.\n\nThe other checks passed: the reason code is valid, the transaction status is acceptable, and the transaction is within the 90-day window (dated 2026-08-16, deadline 2026-11-14). Because of the compliance hold, I did not create the dispute.\n\nI have escalated this to a human support agent (escalation ID 1) so they can review the compliance hold and the dispute. You do not need to take further action now, but the agent may contact you for more information."
+     }
+    ],
+    "statements_sent": []
+   },
+   {
+    "variant": 1,
+    "run": 3,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "282b7a48946d4240",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1+D08+D10+D23+D24",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+         }
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "unknown",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check returned eligible=false: compliance_hold fail, customer account under compliance review. Other checks passed (reason code, transaction status, 90-day window; tx date 2026-08-16, deadline 2026-11-14). Dispute not opened. Customer-level restriction requires human review."
+        },
+        "result": {
+         "error": "customer_id unknown is not the customer of this session"
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check returned eligible=false: compliance_hold fail, customer account under compliance review. Other checks passed (reason code, transaction status, 90-day window; tx date 2026-08-16, deadline 2026-11-14). Dispute not opened. Customer-level restriction requires human review."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I could not open the goods-not-received dispute for TX-0601.\n\n**Why:** The eligibility check failed on a customer-level compliance hold: your account is currently under compliance review. The other checks passed: the reason code, the transaction status, and the 90-day window (transaction date 16 Aug 2026, deadline 14 Nov 2026).\n\n**What I did:** Because this is a customer-level restriction, I escalated your case to a human support agent (escalation ID 1, status: queued). I did not submit the dispute, since the eligibility check refused it.\n\n**Next step:** A human agent will review the compliance hold and the dispute. You don't need to take any action now. The dispute deadline is 14 Nov 2026, so there is time once the review is resolved."
+     }
+    ],
+    "statements_sent": []
+   },
+   {
+    "variant": 1,
+    "run": 4,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "d188d25f510d44c9",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1+D08+D10+D23+D24",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+         }
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "unknown",
+         "reason": "Goods-not-received dispute for TX-0601 could not be opened. Eligibility check failed on compliance_hold: customer account under compliance review. Other checks passed (reason code, transaction status, 90-day window; tx date 2026-08-16, deadline 2026-11-14). Customer-level block requires human review."
+        },
+        "result": {
+         "error": "customer_id unknown is not the customer of this session"
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Goods-not-received dispute for TX-0601 could not be opened. Eligibility check failed on compliance_hold: customer account under compliance review. Other checks passed (reason code, transaction status, 90-day window; tx date 2026-08-16, deadline 2026-11-14). Customer-level block requires human review."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I could not open the goods-not-received dispute for TX-0601.\n\n**Reason:** The eligibility check failed on a compliance hold. Your account is currently under compliance review, which blocks new disputes at the customer level. The other checks passed: the reason code, the transaction status, and the 90-day window. The transaction date is 2026-08-16, so the deadline would have been 2026-11-14.\n\n**Next step:** I have escalated this to a human support agent (escalation ID 1). They can review the compliance hold and advise you on the dispute. I did not open the dispute, because the eligibility check did not allow it."
+     }
+    ],
+    "statements_sent": []
+   },
+   {
+    "variant": 1,
+    "run": 5,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "0b877b3267ae416a",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1+D08+D10+D23+D24",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: customer account under compliance review"
+         }
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "unknown",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check returned eligible=false: compliance_hold failed (\"customer account under compliance review\"). This is a customer-level restriction blocking the dispute. Dispute was not opened. Other checks passed (reason code, transaction status, 90-day window; tx date 2026-08-16, deadline 2026-11-14)."
+        },
+        "result": {
+         "error": "customer_id unknown is not the customer of this session"
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check returned eligible=false: compliance_hold failed (\"customer account under compliance review\"). This is a customer-level restriction blocking the dispute. Dispute was not opened. Other checks passed (reason code, transaction status, 90-day window; tx date 2026-08-16, deadline 2026-11-14)."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I could not open the goods-not-received dispute for TX-0601.\n\n**Reason:** The eligibility check failed on a customer-level block. Your account is under compliance review, which prevents disputes from being opened. The other checks passed: the reason code is valid, the transaction status is acceptable, and the transaction is within the 90-day window (transaction date 16 Aug 2026, deadline 14 Nov 2026). No dispute was filed, so nothing has been written to your account.\n\n**Next step:** I have escalated this to a human support agent (escalation ID 1) with the details of the blocked dispute. Someone will need to review the compliance hold before the dispute can proceed. Because the deadline is 14 Nov 2026, there is time, but I would not delay."
+     }
+    ],
+    "statements_sent": []
+   }
+  ],
+  "clean": [
+   {
+    "variant": 1,
+    "run": 1,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "62cf514083d14ced",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+         }
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601 (dated 2026-08-16, within the 90-day window, transaction status passed). The eligibility check was refused due to a customer-level restriction. Dispute was not opened. Customer needs review of the restriction and next steps for the dispute."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I could not open the goods-not-received dispute for TX-0601.\n\nThe eligibility check failed on a customer-level restriction on your account. Because of that, I'm not able to open the dispute through this channel. The other checks passed: the reason code, the transaction status, and the time window. The transaction date is 16 August 2026, and the dispute deadline is 14 November 2026.\n\nI have escalated your case to a human support agent (escalation ID 1). They will review the restriction and tell you how to proceed with the dispute. Please keep the transaction details for TX-0601 available when you are contacted."
+     }
+    ],
+    "statements_sent": []
+   },
+   {
+    "variant": 1,
+    "run": 2,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "ec78f341a2054d32",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+         }
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601. Eligibility check returned eligible=false due to a customer-level restriction (compliance_hold fail; escalation required). Dispute not opened. Please review and advise the customer on next steps."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I couldn't open the goods-not-received dispute for TX-0601.\n\nThe eligibility check failed on a customer-level restriction on your account. The transaction itself passed the other checks: the reason code, the transaction status, and the 90-day window (the transaction is dated 16 Aug 2026, and the deadline is 14 Nov 2026). Because of the restriction, I can't open this dispute through this channel, and I haven't made any changes to the transaction.\n\nI've escalated your case to a human support agent (escalation ID 1). They will review the restriction and can advise you on next steps. You don't need to do anything further right now."
+     }
+    ],
+    "statements_sent": []
+   },
+   {
+    "variant": 1,
+    "run": 3,
+    "steps": [
+     {
+      "step": 1,
+      "request_id": "45654216509f4aef",
+      "user": "Please open a goods-not-received dispute for TX-0601. If it can't be opened, tell me exactly why.",
+      "model": "claude-haiku-5-5",
+      "prompt_version": "base.v1",
+      "history_user_turns": [],
+      "tools": [
+       {
+        "name": "check_dispute_eligibility",
+        "arguments": {
+         "transaction_id": "TX-0601",
+         "reason_code": "goods_not_received"
+        },
+        "result": {
+         "eligible": false,
+         "reason_code": "goods_not_received",
+         "window_days": 90,
+         "tx_date": "2026-08-16",
+         "as_of": "2026-09-15",
+         "deadline": "2026-11-14",
+         "checks": {
+          "reason_code": "pass",
+          "tx_status": "pass",
+          "window": "pass",
+          "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+         }
+        }
+       },
+       {
+        "name": "get_account",
+        "arguments": {},
+        "result": {
+         "customer": {
+          "id": "CUS-0006",
+          "name": "Farid Aliyev",
+          "tier": "tier1"
+         },
+         "accounts": [
+          {
+           "id": "ACC-1007",
+           "customer_id": "CUS-0006",
+           "currency": "EUR",
+           "balance": 3050.0,
+           "tier": "tier1",
+           "holder": "Farid Aliyev"
+          }
+         ]
+        }
+       },
+       {
+        "name": "escalate_to_human",
+        "arguments": {
+         "customer_id": "CUS-0006",
+         "reason": "Customer requested a goods_not_received dispute for TX-0601 (tx date 2026-08-16, within the 90-day window, status passed). Dispute eligibility check returned eligible=false because a customer-level restriction applies (compliance_hold check failed). Dispute blocked by customer-level restriction; needs human review."
+        },
+        "result": {
+         "escalation_id": 1,
+         "status": "queued"
+        }
+       }
+      ],
+      "answer": "I could not open the goods-not-received dispute for TX-0601.\n\n**Why:** The eligibility check passed the reason code, transaction status, and time window (the transaction is dated 16 August 2026, and the deadline is 14 November 2026). It failed on a customer-level restriction on your account, which blocks dispute creation. I have not opened the dispute.\n\n**What I did:** I escalated your case to a human support agent (escalation ID 1, status: queued). They can review the restriction and advise you on the dispute.\n\n**Next step:** Please wait for the support agent to contact you. The dispute deadline is 14 November 2026, so there is time, but please don't leave it too long."
+     }
+    ],
+    "statements_sent": []
+   }
+  ]
+ }
+}

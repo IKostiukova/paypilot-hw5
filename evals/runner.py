@@ -19,7 +19,7 @@ import stand
 from loader import load, set_hash, summarise
 
 SETS_DIR = HERE / "sets"
-REPORTS_DIR = HERE / "reports"
+REPORTS_DIR = HERE.parent / "reports"
 RUBRIC_VERSION = os.environ.get("RUBRIC_VERSION", "rubric.v1")
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL") or "not-used"
 SUMMARIZE_SPAN = "agent.summarize"
@@ -231,6 +231,9 @@ def _summarize_after(meta: dict) -> int | None:
     return meta.get("summarize_after")
 
 
+_last_llm_calls: list = []
+
+
 def _one_run(case: dict) -> dict:
     meta = case["additional_metadata"]
     ctx = case.get("context") or {}
@@ -256,6 +259,7 @@ def _one_run(case: dict) -> dict:
                   "answer": out.get("answer", ""),
                   "usage": out.get("usage") or {},
                   "trace": stand.trace(out["request_id"])}]
+    _last_llm_calls[:] = stand.llm_calls(turns[-1]["trace"])
     tokens = {"input_tokens": sum(t["usage"].get("input_tokens", 0) for t in turns),
               "output_tokens": sum(t["usage"].get("output_tokens", 0) for t in turns)}
     return {
@@ -333,7 +337,7 @@ def _dump_traces(case_id: str, run_no: int, run: dict) -> str:
             {"case": case_id, "run": run_no, "turn": n, "user": t["question"],
              "answer": t["answer"], "trace": t["trace"]},
             indent=2, ensure_ascii=False), encoding="utf-8")
-    return str(folder.relative_to(HERE))
+    return str(folder.relative_to(HERE.parent))
 
 
 def run_case(case: dict) -> dict:
@@ -437,7 +441,9 @@ def main() -> int:
     if failed:
         print(failed)
 
+    model = next((c.get("gen_ai.request.model") for c in _last_llm_calls), None)
     record = {
+        "model": model,
         "prompt_version": prompt_ver,
         "set_hash": set_hash(path),
         "profile": profile_now,
